@@ -1,0 +1,14 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "cppvsdbg",
+            "request": "launch",
+            "name": "Debug AdventOfCode2026",
+            "program": "${workspaceFolder}/target/debug/AdventOfCode2026.exe",
+            "args": [],
+            "cwd": "${workspaceFolder}",
+            "preLaunchTask": "cargo build AdventOfCode2026"
+        }
+    ]
+}

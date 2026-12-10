@@ -1,0 +1,16 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "cargo build AdventOfCode2026",
+            "type": "process",
+            "command": "cargo",
+            "args": [
+                "build",
+                "--bin",
+                "AdventOfCode2026"
+            ],
+            "problemMatcher": []
+        }
+    ]
+}
