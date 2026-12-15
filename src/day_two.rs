@@ -43,12 +43,29 @@ fn day_two_pt1(input: &str) -> i32 {
 
 fn day_two_pt2(input: &str) -> i32 {
     println!("Input: {input}");
-    //TODO: Implement Part 2 logic here
+
     // sort the letters to maximize the distance traveled, then run through part 1 logic
 
     // rybryb => rrbbyy
     // vrvbvg => rvvvbg
-    return 1;
+
+    let mut chars: Vec<char> = input.chars().collect();
+
+    chars.sort_by_key(|&c| match c {
+        'r' => 0,
+        'v' => 1,
+        'b' => 2,
+        'g' => 3,
+        'y' => 4,
+        'o' => 5,
+        _ => panic!("Invalid waypoint"),
+    });
+
+    let sorted_input: String = chars.into_iter().collect();
+    println!("Sorted input: {sorted_input}");
+
+    let res = day_two_pt1(&sorted_input);
+    return res;
 }
 
 #[cfg(test)]
