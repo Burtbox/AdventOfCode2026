@@ -1,31 +1,118 @@
 use anyhow::Result;
-use std::fs::File;
-use std::io::{self, BufRead};
-use std::path::Path;
 
 pub fn main() -> Result<()> {
-    let input_path: std::path::PathBuf = Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("src")
-        .join("day_two_input.txt");
+    let input = "ovrvgogrovygooyoggoyyygvyvgogorygrggooyogyrrvggggroogggogrvvgggyvygvogrvvooovggryoooggorgogoygrrrrogvoooyovvvoorvyggyygrooogoooyygyygyvrrvyovgryvggvoryyogvvovyvgryorrrggovygvyvyorrogoroovvyoggyoyyoyovvgovoorgvrrrgooogvgvyrvvvoyyggyvgrvgvryyoyyryvggvrvoryogggogroogvygyorgyyyogrygogyyvoogrgvggoovvgoovygrggyoyrrvogooyrgygogygggogoyvyovoggryvogyovyorggggoggrygooyyooyyygryrvgogggovoororggyogorygggvyryrogoyovgyrvoygogoyvrvvyooyooogvoovvvyoogrroovorrgooggggggovrgoovooryvyyryrorvgvyrgrgrgooygygorogygggovyrvygogyygrrrgggygrooorgovygoryyoyoooyvgygvrvrvgoyoyogygrogyogrogoyvgoroggygvgvoroyvroyrgvoyorrorroygrgovgvooyrrvyrrvgvyovyyoryogrygrrgvygogvyrogvvogyovoygrgvoyggoogovyyygyvyroryrvvvyyyorvygooggrvggrryoyvrrrrgygyoroorgrygyrrgrvgovyoooygrroovyvogyvvvrgvryggyyggryoovyvygrryoroggvrygggoogogyvyrgoggrgoyorrggvgorgvorrorogrovvvoyyygogvggrovvyyvrooyygoygryrgrgrgyogvogoggyovovovrrygrvoogyvrgyvrryvyoyygvvyogyryroyrryvogvogvygyyrvgoovrgoogygyyvogoovorrgyyyyvgggvrovgooovvrororvvoyrvogvgovovryvgygoygogggggvgvygooyovyr";
 
-    let answer = day_two_pt1(read_lines(&input_path)?)?;
-    println!("Day Two answer: {answer}");
+    let answer = day_two_pt1(input);
+    println!("Day Two Part 1 answer: {answer}");
 
-    let answer_pt2 = day_two_pt2(read_lines(&input_path)?)?;
+    let answer_pt2 = day_two_pt2(input);
     println!("Day Two Part 2 answer: {answer_pt2}");
 
     Ok(())
 }
 
-fn read_lines<P: AsRef<Path>>(filename: &P) -> io::Result<io::Lines<io::BufReader<File>>> {
-    let file = File::open(filename)?;
-    Ok(io::BufReader::new(file).lines())
+fn day_two_pt1(input: &str) -> i32 {
+    let waypoints = ['r', 'o', 'y', 'g', 'b', 'v'];
+    let waypoints_len = waypoints.len();
+    let mut total_distance = 0;
+    let mut current_waypoint_position = 0;
+
+    for target in input.chars() {
+        let next_waypoint_position = waypoints
+            .iter()
+            .position(|&waypoint| waypoint == target)
+            .expect("Invalid waypoint");
+
+        let raw_distance =
+            (next_waypoint_position + waypoints_len - current_waypoint_position) % waypoints_len;
+        let normalised_distance = if raw_distance == 0 {
+            waypoints_len
+        } else {
+            raw_distance
+        };
+
+        total_distance += normalised_distance;
+        current_waypoint_position = next_waypoint_position;
+    }
+
+    println!("Total distance: {total_distance}");
+
+    return total_distance.try_into().unwrap();
 }
 
-fn day_two_pt1(lines: io::Lines<io::BufReader<File>>) -> Result<i32> {
-    Ok(1)
+fn day_two_pt2(input: &str) -> i32 {
+    println!("Input: {input}");
+    //TODO: Implement Part 2 logic here
+    // sort the letters to maximize the distance traveled, then run through part 1 logic
+
+    // rybryb => rrbbyy
+    // vrvbvg => rvvvbg
+    return 1;
 }
 
-fn day_two_pt2(lines: io::Lines<io::BufReader<File>>) -> Result<i32> {
-    Ok(1)
+#[cfg(test)]
+mod tests {
+    mod part1 {
+        use super::super::day_two_pt1;
+
+        #[test]
+        fn test_day_two_pt1_eg_a() {
+            let test_in = "roygbv";
+            let output = day_two_pt1(test_in);
+            assert_eq!(output, 11);
+        }
+
+        #[test]
+        fn test_day_two_pt1_eg_b() {
+            let test_in = "vbgyor";
+            let output = day_two_pt1(test_in);
+            assert_eq!(output, 30);
+        }
+
+        #[test]
+        fn test_day_two_pt1_eg_c() {
+            let test_in = "vvvvvv";
+            let output = day_two_pt1(test_in);
+            assert_eq!(output, 35);
+        }
+
+        #[test]
+        fn test_day_two_pt1_full() {
+            let test_in = "ovrvgogrovygooyoggoyyygvyvgogorygrggooyogyrrvggggroogggogrvvgggyvygvogrvvooovggryoooggorgogoygrrrrogvoooyovvvoorvyggyygrooogoooyygyygyvrrvyovgryvggvoryyogvvovyvgryorrrggovygvyvyorrogoroovvyoggyoyyoyovvgovoorgvrrrgooogvgvyrvvvoyyggyvgrvgvryyoyyryvggvrvoryogggogroogvygyorgyyyogrygogyyvoogrgvggoovvgoovygrggyoyrrvogooyrgygogygggogoyvyovoggryvogyovyorggggoggrygooyyooyyygryrvgogggovoororggyogorygggvyryrogoyovgyrvoygogoyvrvvyooyooogvoovvvyoogrroovorrgooggggggovrgoovooryvyyryrorvgvyrgrgrgooygygorogygggovyrvygogyygrrrgggygrooorgovygoryyoyoooyvgygvrvrvgoyoyogygrogyogrogoyvgoroggygvgvoroyvroyrgvoyorrorroygrgovgvooyrrvyrrvgvyovyyoryogrygrrgvygogvyrogvvogyovoygrgvoyggoogovyyygyvyroryrvvvyyyorvygooggrvggrryoyvrrrrgygyoroorgrygyrrgrvgovyoooygrroovyvogyvvvrgvryggyyggryoovyvygrryoroggvrygggoogogyvyrgoggrgoyorrggvgorgvorrorogrovvvoyyygogvggrovvyyvrooyygoygryrgrgrgyogvogoggyovovovrrygrvoogyvrgyvrryvyoyygvvyogyryroyrryvogvogvygyyrvgoovrgoogygyyvogoovorrgyyyyvgggvrovgooovvrororvvoyrvogvgovovryvgygoygogggggvgvygooyovyr";
+            let output = day_two_pt1(test_in);
+            assert_eq!(output, 3660);
+        }
+    }
+    mod part2 {
+        use super::super::day_two_pt2;
+
+        #[test]
+        fn test_day_two_pt2_eg_a() {
+            let test_in = "rybryb";
+            let output = day_two_pt2(test_in);
+            assert_eq!(output, 32);
+        }
+
+        #[test]
+        fn test_day_two_pt2_eg_b() {
+            let test_in = "vrvbvg";
+            let output = day_two_pt2(test_in);
+            assert_eq!(output, 33);
+        }
+
+        #[test]
+        fn test_day_two_pt2_eg_c() {
+            let test_in = "groovyyoyo";
+            let output = day_two_pt2(test_in);
+            assert_eq!(output, 55);
+        }
+
+        #[test]
+        fn test_day_two_pt2_eg_d() {
+            let test_in = "roygbvroygbvroygbv";
+            let output = day_two_pt2(test_in);
+            assert_eq!(output, 103);
+        }
+    }
 }
