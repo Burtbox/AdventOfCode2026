@@ -16,7 +16,7 @@ pub fn main() -> Result<()> {
         benchmark_solvers(&input)?;
     } else {
         let answer = day_one_optimised(read_lines(&input_path)?)?;
-        println!("Day One answer: {answer}");
+        println!("Day One Part 1 answer: {answer}");
 
         let answer_pt2 = day_one_pt2(read_lines(&input_path)?)?;
         println!("Day One Part 2 answer: {answer_pt2}")
@@ -208,7 +208,7 @@ mod tests {
         assert_eq!(optimized_output, output);
     }
 
-     #[test]
+    #[test]
     fn test_day_one_pt2() {
         let test_in = "57
         57

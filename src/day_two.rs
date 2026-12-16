@@ -36,13 +36,13 @@ fn day_two_pt1(input: &str) -> i32 {
         current_waypoint_position = next_waypoint_position;
     }
 
-    println!("Total distance: {total_distance}");
+    // println!("Total distance: {total_distance}");
 
     return total_distance.try_into().unwrap();
 }
 
 fn day_two_pt2(input: &str) -> i32 {
-    println!("Input: {input}");
+    //  println!("Input: {input}");
 
     // sort the letters to maximize the distance traveled, then run through part 1 logic
 
@@ -62,7 +62,7 @@ fn day_two_pt2(input: &str) -> i32 {
     });
 
     let sorted_input: String = chars.into_iter().collect();
-    println!("Sorted input: {sorted_input}");
+    // println!("Sorted input: {sorted_input}");
 
     let res = day_two_pt1(&sorted_input);
     return res;
