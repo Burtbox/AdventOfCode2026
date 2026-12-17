@@ -29,7 +29,56 @@ where
 {
     // 1 find all hash positions in the map e.g. "#...#" is a hash position at 0 and 4 for each line
     // 2 match the hash positions across lines to find squares. A square is defined as four hash positions that form a square shape in the map.
+    // two hashes on the same line and two hashes on another line that are the same distance apart as the first two hashes. The four hashes must form a square shape in the map.
 
+    let hash_positions = lines
+        .into_iter()
+        .filter_map(|line| line.ok())
+        .enumerate()
+        .flat_map(|(i, line)| {
+            line.chars()
+                .enumerate()
+                .filter_map(move |(j, c)| (c == '#').then_some((i, j)))
+                .into_iter()
+                .collect::<Vec<_>>()
+        })
+        .collect::<Vec<_>>();
+
+    let mut square_count = 0;
+    let hash_position_set = hash_positions.iter().copied().collect::<HashSet<_>>();
+
+    for first_index in 0..hash_positions.len() {
+        for second_index in first_index + 1..hash_positions.len() {
+            let (row1, col1) = hash_positions[first_index];
+            let (row2, col2) = hash_positions[second_index];
+            let (top_row, left_col, bottom_row, right_col) = if row1 < row2 && col1 < col2 {
+                (row1, col1, row2, col2)
+            } else if row2 < row1 && col2 < col1 {
+                (row2, col2, row1, col1)
+            } else {
+                continue;
+            };
+
+            if bottom_row - top_row == right_col - left_col
+                && hash_position_set.contains(&(top_row, right_col))
+                && hash_position_set.contains(&(bottom_row, left_col))
+            {
+                square_count += 1;
+            }
+        }
+    }
+
+    // println!("Hash positions: {:?}", hash_positions);
+    // println!("Square count: {}", square_count);
+    Ok(square_count)
+}
+
+fn day_three_part_2<I>(lines: I) -> Result<i32>
+where
+    I: IntoIterator<Item = io::Result<String>>,
+{
+
+    // TODO: Implement part 2 logic here. The logic for part 2 is currently the same as part 1, 
     let hash_positions = lines
         .into_iter()
         .filter_map(|line| line.ok())
@@ -70,13 +119,6 @@ where
     println!("Hash positions: {:?}", hash_positions);
     println!("Square count: {}", square_count);
     Ok(square_count)
-}
-
-fn day_three_part_2<I>(lines: I) -> Result<i32>
-where
-    I: IntoIterator<Item = io::Result<String>>,
-{
-    Ok(1)
 }
 
 #[cfg(test)]
